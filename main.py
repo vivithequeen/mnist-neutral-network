@@ -7,27 +7,27 @@ import matplotlib.pyplot as plt
 import Training
 import time
 
-# layers = 2
-# hidden_layer_size = 32
-# characters = 10
-# dimentions = 28*28
+layers = 2
+hidden_layer_size = 32
+characters = 10
+dimentions = 28*28
 
-# def setup_weights_and_bias():
-#     with open("weights_and_bias.csv", "w", encoding="latin-1") as f:
-#         for i in range(dimentions):
-#             f.write(f"weight_{i},")
-#         f.write("bias")
-#         a = [dimentions, hidden_layer_size, hidden_layer_size, characters]
-#         paramater_count = 0
-#         for i in [1,2,3]:
-#             for j in range(a[i]):
-#                 f.write("\n")
-#                 for k in range(a[i-1]):
-#                     f.write(f"{((random.random() * 2) -1) * 1 },") # weight
-#                     paramater_count+=1
-#                 f.write(f"{((random.random() * 2) -1) * 1 }") # bias
-#                 paramater_count+=1
-#         print(paramater_count)
+def setup_weights_and_bias():
+    with open("weights_and_bias.csv", "w", encoding="latin-1") as f:
+        for i in range(dimentions):
+            f.write(f"weight_{i},")
+        f.write("bias")
+        a = [dimentions, hidden_layer_size, hidden_layer_size, characters]
+        paramater_count = 0
+        for i in [1,2,3]:
+            for j in range(a[i]):
+                f.write("\n")
+                for k in range(a[i-1]):
+                    f.write(f"{((random.random() * 2) -1) * 1 },") # weight
+                    paramater_count+=1
+                f.write(f"{((random.random() * 2) -1) * 1 }") # bias
+                paramater_count+=1
+        print(paramater_count)
 
 
 # def visualize_what_on_earth_is_happaning(image_array, values):
@@ -101,7 +101,7 @@ def evaluate_network(neuralNetwork):
     test_labels = read_test_labels()
     weights_and_bias = read_weights_and_bias()
 
-    temp_test_labels = test_labels[:1000]
+    temp_test_labels = test_labels
 
     num_correct = 0
 
@@ -154,9 +154,13 @@ start_time = time.perf_counter()
 
 ##stuff goes here
 
-#training.createCostFunction()
+# setup_weights_and_bias()
 
-evaluate_network(training.neuralNetwork)
+for i in range(20):
+    training.createCostFunction()
+
+    evaluate_network(training.neuralNetwork)
+    print(f"iteration {i}")
 
 ## ends here
 end_time = time.perf_counter()

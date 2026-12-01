@@ -30,7 +30,7 @@ class Training:
 
         cost = 0
         for i in range(len(network_output)):
-            cost+=(network_output[i] - num_array[i])**2
+            cost+=(num_array[i]-network_output[i])**2
 
         return cost
 
@@ -73,7 +73,7 @@ class Training:
         best_cost = self.getAverageCost(best_weights)
         print(f"Initial Average Cost: {best_cost}")
 
-        steps = 20
+        steps = 100
         step_size = 0.05
 
         for i in range(steps):
